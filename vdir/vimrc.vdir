@@ -78,6 +78,19 @@ if !g:vdir_disable_all_mappings
         endif
     endfunction
 
+    " Some movements like d^ or c^, need special handling
+    function! VDomapToLineStart ()
+        " Not a VDInventoryItem
+        let line = getline('.')
+        if !VDIsLineInventoryItem(line)
+            return '^'
+        endif
+
+        let m = matchlist(line, '\v^[E+*@]?\d+')
+        " Output " ^ + entry numbers + tab " that should survive the edit
+        return '^' . m[0] . "\<C-v>\t"
+    endfunction
+
     " Cursor movement API
     nnoremap <silent> <expr> <Plug>(VDKey[^]) VDMoveToLineStart('.')
     nnoremap <silent> <expr> <Plug>(VDKey[H]) VDCursorMove('H')
@@ -186,6 +199,10 @@ if !g:vdir_disable_all_mappings && !g:vdir_disable_default_mappings
     " Toggle # mark
     nmap <buffer> ## <Plug>(VDToggleUntrackMark)
     xmap <buffer> # <Plug>(VDToggleUntrackMark)
+
+    " c^
+    onoremap <silent> <expr> ^ VDomapToLineStart()
+
 endif
 
 
