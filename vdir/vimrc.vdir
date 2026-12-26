@@ -86,7 +86,7 @@ if !g:vdir_disable_all_mappings
             return '^'
         endif
 
-        let m = matchlist(line, '\v^[E+*@]?\d+')
+        let m = matchlist(line, '\v^[#+*@]?\d+')
         " Output " ^ + entry numbers + tab " that should survive the edit
         return '^' . m[0] . "\<C-v>\t"
     endfunction
