@@ -1,6 +1,7 @@
 import os
 import glob
 import shlex
+import shutil
 
 from os.path import expanduser, join
 from pathlib import Path
@@ -212,7 +213,7 @@ class VDPath:
         self.path.unlink()
 
     def rename(self, dst):
-        self.path.rename(dst.path)
+        shutil.move(self.path, dst.path)
 
     def symlink_to(self, ref):
         if isinstance(ref, VDPath):
