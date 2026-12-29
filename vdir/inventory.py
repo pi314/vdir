@@ -18,8 +18,9 @@ class TrackingItem:
             self.path = text
         else:
             self.path = VDPath(text)
-            if self.path.islink:
-                self.path = VDLink(text)
+
+        if self.path.islink:
+            self.path = VDLink(self.path.txt)
 
     def __eq__(self, other):
         return (type(self) == type(other) and
